@@ -7,7 +7,7 @@ int main()
 {
  
     // 读取图像
-    cv::Mat image = cv::imread("E:/CodeHub/OpenCV-CPP/Display-a-picture/222.jpg");
+    cv::Mat image = cv::imread("222.jpg");
     if (image.empty()) {
         std::cerr << "can`t read image" << std::endl;
             // 等待用户按键
@@ -17,12 +17,23 @@ int main()
     }
     std::cout << "read image success" << std::endl;
  
+    // 创建可调整大小的窗口
+    cv::namedWindow(u8"原图", cv::WINDOW_AUTOSIZE | cv::WINDOW_NORMAL);
+    cv::namedWindow(u8"灰度图", cv::WINDOW_AUTOSIZE | cv::WINDOW_NORMAL);
+    
+    // 如果图像过大，进行缩放显示
+    cv::Mat displayImage = image.clone();
+    if (displayImage.cols > 1200 || displayImage.rows > 900) {
+        double scale = std::min(1200.0 / displayImage.cols, 900.0 / displayImage.rows);
+        cv::resize(displayImage, displayImage, cv::Size(), scale, scale);
+    }
+    
     // 显示图像
-    cv::imshow(u8"原图", image);
+    cv::imshow(u8"原图", displayImage);
  
     // 转换为灰度图
     cv::Mat gray;
-    cv::cvtColor(image, gray, cv::COLOR_BGR2GRAY);
+    cv::cvtColor(displayImage, gray, cv::COLOR_BGR2GRAY);
     // 显示灰度图
     cv::imshow(u8"灰度图", gray);
  
